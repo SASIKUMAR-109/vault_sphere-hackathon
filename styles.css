@@ -349,6 +349,34 @@ body {
     transform: scale(0.98);
 }
 
+.form-step {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.back-btn {
+    background: var(--light-gray);
+    color: var(--text-dark);
+    border: 1px solid #e0e0e0;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    flex: 1;
+}
+
+.back-btn:hover {
+    background: #e8e8e8;
+    border-color: var(--text-light);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .hero {

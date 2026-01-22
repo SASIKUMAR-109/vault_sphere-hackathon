@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendations - Crop Advisor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="recommendations-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Crop Advisor</span>
+                </div>
+                <div class="language-toggle">
+                    <button class="lang-btn active" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="te">
+                        <span class="telugu-text">తెలుగు</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="recommendations-section">
+        <div class="container">
+            <div class="recommendations-container">
+                <!-- Progress Indicator -->
+                <div class="progress-indicator">
+                    <div class="progress-step completed">
+                        <span class="step-number">1</span>
+                        <span class="step-label" data-en="District" data-te="జిల్లా">District</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step completed">
+                        <span class="step-number">2</span>
+                        <span class="step-label" data-en="Soil" data-te="మట్టి">Soil</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step completed">
+                        <span class="step-number">3</span>
+                        <span class="step-label" data-en="Season" data-te="సీజన్">Season</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step active">
+                        <span class="step-number">4</span>
+                        <span class="step-label" data-en="Crops" data-te="పంటలు">Crops</span>
+                    </div>
+                </div>
+
+                <!-- Summary Info -->
+                <div class="summary-info">
+                    <div class="info-card">
+                        <div class="info-label" data-en="District" data-te="జిల్లా">District</div>
+                        <div class="info-value" id="summaryDistrict">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label" data-en="Soil Type" data-te="మట్టి రకం">Soil Type</div>
+                        <div class="info-value" id="summarySoil">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label" data-en="Season" data-te="సీజన్">Season</div>
+                        <div class="info-value" id="summarySeason">-</div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Content -->
+                <div class="recommendations-content">
+                    <h1 class="recommendations-title" data-en="Recommended Crops" data-te="సిఫారసు చేయబడిన పంటలు">Recommended Crops</h1>
+                    <p class="recommendations-subtitle" data-en="Best crops for your farming conditions" data-te="మీ వ్యవసాయ పరిస్థితులకు ఉత్తమ పంటలు">Best crops for your farming conditions</p>
+
+                    <!-- Crop Cards Grid -->
+                    <div class="crops-grid" id="cropsGrid">
+                        <!-- Crop cards will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="button-group-recommendations">
+                        <button type="button" id="backBtnRecommendations" class="back-btn-recommendations">
+                            <i class="fas fa-arrow-left"></i>
+                            <span data-en="Back" data-te="వెనుకకు">Back</span>
+                        </button>
+                        <button type="button" id="startOverBtn" class="start-over-btn">
+                            <i class="fas fa-redo"></i>
+                            <span data-en="Start Over" data-te="మరలా ప్రారంభించండి">Start Over</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="recommendations-script.js"></script>
+</body>
+</html>

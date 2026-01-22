@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Season - Crop Advisor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="season-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Crop Advisor</span>
+                </div>
+                <div class="language-toggle">
+                    <button class="lang-btn active" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="te">
+                        <span class="telugu-text">తెలుగు</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="season-section">
+        <div class="container">
+            <div class="season-container">
+                <!-- Progress Indicator -->
+                <div class="progress-indicator">
+                    <div class="progress-step completed">
+                        <span class="step-number">1</span>
+                        <span class="step-label" data-en="District" data-te="జిల్లా">District</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step completed">
+                        <span class="step-number">2</span>
+                        <span class="step-label" data-en="Soil Type" data-te="మట్టి రకం">Soil Type</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step active">
+                        <span class="step-number">3</span>
+                        <span class="step-label" data-en="Season" data-te="సీజన్">Season</span>
+                    </div>
+                </div>
+
+                <!-- Selected Info Display -->
+                <div class="selected-info">
+                    <div class="info-item">
+                        <span class="info-label" data-en="District:" data-te="జిల్లా:">District:</span>
+                        <span class="info-value" id="selectedDistrict">-</span>
+                    </div>
+                    <div class="info-separator">•</div>
+                    <div class="info-item">
+                        <span class="info-label" data-en="Soil:" data-te="మట్టి:">Soil:</span>
+                        <span class="info-value" id="selectedSoil">-</span>
+                    </div>
+                </div>
+
+                <!-- Season Selection Content -->
+                <div class="season-content">
+                    <h1 class="season-title" data-en="Select Growing Season" data-te="పెరుగుతున్న సీజన్‌ను ఎంచుకోండి">Select Growing Season</h1>
+                    <p class="season-subtitle" data-en="Choose the season when you plan to grow crops" data-te="మీరు పంటలు పెంచాలని ఆలోచిస్తున్న సీజన్‌ను ఎంచుకోండి">Choose the season when you plan to grow crops</p>
+
+                    <!-- Season Type Cards -->
+                    <form id="seasonForm">
+                        <div class="season-cards">
+                            <!-- Kharif Season -->
+                            <label class="season-card">
+                                <input type="radio" name="season" value="kharif" class="season-radio" required>
+                                <div class="season-card-content">
+                                    <div class="season-image">
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Cdefs%3E%3ClinearGradient id='kharif' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%235b8fc4;stop-opacity:1'/%3E%3Cstop offset='50%25' style='stop-color:%237aa3d9;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%2390c695;stop-opacity:1'/%3E%3C/linearGradient%3E%3CradialGradient id='cloud1' cx='35%25' cy='30%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.9'/%3E%3Cstop offset='100%25' style='stop-color:%23ffffff;stop-opacity:0.3'/%3E%3C/radialGradient%3E%3CradialGradient id='cloud2' cx='65%25' cy='25%25'%3E%3Cstop offset='0%25' style='stop-color:%23e8f4f8;stop-opacity:0.8'/%3E%3Cstop offset='100%25' style='stop-color:%23d0e8f2;stop-opacity:0.2'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='150' fill='url(%23kharif)'/%3E%3Cellipse cx='50' cy='35' rx='25' ry='18' fill='url(%23cloud1)'/%3E%3Cellipse cx='145' cy='40' rx='30' ry='20' fill='url(%23cloud2)'/%3E%3Cline x1='40' y1='60' x2='35' y2='80' stroke='%234a90d9' stroke-width='2.5' stroke-linecap='round' opacity='0.8'/%3E%3Cline x1='60' y1='55' x2='58' y2='85' stroke='%234a90d9' stroke-width='2.5' stroke-linecap='round' opacity='0.8'/%3E%3Cline x1='80' y1='58' x2='80' y2='88' stroke='%234a90d9' stroke-width='2.5' stroke-linecap='round' opacity='0.7'/%3E%3Cline x1='100' y1='60' x2='102' y2='90' stroke='%234a90d9' stroke-width='2.5' stroke-linecap='round' opacity='0.7'/%3E%3Cline x1='130' y1='65' x2='128' y2='95' stroke='%234a90d9' stroke-width='2' stroke-linecap='round' opacity='0.6'/%3E%3Cline x1='155' y1='62' x2='158' y2='92' stroke='%234a90d9' stroke-width='2' stroke-linecap='round' opacity='0.6'/%3E%3Crect x='10' y='95' width='180' height='50' fill='%2365b345' opacity='0.9'/%3E%3Cpath d='M 25 110 Q 35 100 45 110 L 45 140 L 25 140 Z' fill='%234a8c3a' opacity='0.7'/%3E%3Cpath d='M 70 115 Q 80 102 90 115 L 90 140 L 70 140 Z' fill='%234a8c3a' opacity='0.7'/%3E%3Cpath d='M 130 108 Q 140 98 150 108 L 150 140 L 130 140 Z' fill='%234a8c3a' opacity='0.7'/%3E%3C/svg%3E" alt="Kharif" class="season-img"/>
+                                    </div>
+                                    <div class="season-info">
+                                        <h3 class="season-name" data-en="Kharif" data-te="ఖరీఫ్">Kharif</h3>
+                                        <p class="season-dates" data-en="June - September" data-te="జూన్ - సెప్టెంబర్">June - September</p>
+                                        <p class="season-description" data-en="Monsoon season with heavy rainfall" data-te="భారీ వర్షాలతో మోన్సూన్ సీజన్">Monsoon season with heavy rainfall</p>
+                                    </div>
+                                    <div class="season-checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Rabi Season -->
+                            <label class="season-card">
+                                <input type="radio" name="season" value="rabi" class="season-radio" required>
+                                <div class="season-card-content">
+                                    <div class="season-image">
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Cdefs%3E%3ClinearGradient id='rabi' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%238bc68b;stop-opacity:1'/%3E%3Cstop offset='50%25' style='stop-color:%2366b266;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%234a9d4f;stop-opacity:1'/%3E%3C/linearGradient%3E%3ClinearGradient id='sky' x1='0%25' y1='0%25' x2='0%25' y2='40%25'%3E%3Cstop offset='0%25' style='stop-color:%23c8d9f2;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23e8f0f7;stop-opacity:1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='60' fill='url(%23sky)'/%3E%3Crect y='60' width='200' height='90' fill='url(%23rabi)'/%3E%3Ccircle cx='170' cy='20' r='15' fill='%23ffd700' opacity='0.7'/%3E%3Cpath d='M 20 100 Q 40 85 60 100 Q 80 85 100 100 L 100 140 L 20 140 Z' fill='%23dba520' opacity='0.8'/%3E%3Cpath d='M 80 105 Q 100 90 120 105 Q 140 90 160 105 L 160 140 L 80 140 Z' fill='%23c4952d' opacity='0.8'/%3E%3Cpath d='M 130 110 Q 145 100 160 110 L 160 140 L 130 140 Z' fill='%23d4a835' opacity='0.7'/%3E%3Ccircle cx='35' cy='15' r='2' fill='%23ffffff' opacity='0.5'/%3E%3Ccircle cx='140' cy='25' r='2' fill='%23ffffff' opacity='0.5'/%3E%3C/svg%3E" alt="Rabi" class="season-img"/>
+                                    </div>
+                                    <div class="season-info">
+                                        <h3 class="season-name" data-en="Rabi" data-te="రబీ">Rabi</h3>
+                                        <p class="season-dates" data-en="October - March" data-te="అక్టోబర్ - మార్చి">October - March</p>
+                                        <p class="season-description" data-en="Winter season with cool climate" data-te="చల్లని వాతావరణంతో శీతకాలం">Winter season with cool climate</p>
+                                    </div>
+                                    <div class="season-checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Summer Season -->
+                            <label class="season-card">
+                                <input type="radio" name="season" value="summer" class="season-radio" required>
+                                <div class="season-card-content">
+                                    <div class="season-image">
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Cdefs%3E%3ClinearGradient id='summer' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffa726;stop-opacity:1'/%3E%3Cstop offset='50%25' style='stop-color:%23ffb74d;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23d4825d;stop-opacity:1'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='30%25' r='30%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffeb3b;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23ffa726;stop-opacity:0.8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='150' fill='url(%23summer)'/%3E%3Ccircle cx='100' cy='35' r='22' fill='url(%23sun)'/%3E%3Cline x1='100' y1='5' x2='100' y2='0' stroke='%23ffeb3b' stroke-width='2.5' stroke-linecap='round' opacity='0.8'/%3E%3Cline x1='138' y1='15' x2='143' y2='10' stroke='%23ffeb3b' stroke-width='2' stroke-linecap='round' opacity='0.7'/%3E%3Cline x1='155' y1='35' x2='162' y2='35' stroke='%23ffeb3b' stroke-width='2' stroke-linecap='round' opacity='0.7'/%3E%3Cline x1='138' y1='55' x2='143' y2='60' stroke='%23ffeb3b' stroke-width='2' stroke-linecap='round' opacity='0.6'/%3E%3Cline x1='62' y1='15' x2='57' y2='10' stroke='%23ffeb3b' stroke-width='2' stroke-linecap='round' opacity='0.7'/%3E%3Cline x1='45' y1='35' x2='38' y2='35' stroke='%23ffeb3b' stroke-width='2' stroke-linecap='round' opacity='0.7'/%3E%3Crect x='10' y='80' width='180' height='60' fill='%23b08e74' opacity='0.8'/%3E%3Crect x='20' y='70' width='160' height='10' fill='%23d0a86a' opacity='0.7'/%3E%3Cpath d='M 40 95 L 50 75 L 60 95 Z' fill='%238b7355' opacity='0.6'/%3E%3Cpath d='M 110 100 L 125 80 L 140 100 Z' fill='%238b7355' opacity='0.6'/%3E%3C/svg%3E" alt="Summer" class="season-img"/>
+                                    </div>
+                                    <div class="season-info">
+                                        <h3 class="season-name" data-en="Summer" data-te="వేసవి">Summer</h3>
+                                        <p class="season-dates" data-en="March - May" data-te="మార్చి - మే">March - May</p>
+                                        <p class="season-description" data-en="Hot and dry season" data-te="ఎండ మరియు పొడి సీజన్">Hot and dry season</p>
+                                    </div>
+                                    <div class="season-checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Zaid Season -->
+                            <label class="season-card">
+                                <input type="radio" name="season" value="zaid" class="season-radio" required>
+                                <div class="season-card-content">
+                                    <div class="season-image">
+                                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Cdefs%3E%3ClinearGradient id='zaid' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffd89b;stop-opacity:1'/%3E%3Cstop offset='50%25' style='stop-color:%23ffb84d;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%2366bb6a;stop-opacity:1'/%3E%3C/linearGradient%3E%3CradialGradient id='sun2' cx='50%25' cy='35%25'%3E%3Cstop offset='0%25' style='stop-color:%23fef5e7;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23ffc107;stop-opacity:0.9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='150' fill='url(%23zaid)'/%3E%3Ccircle cx='100' cy='38' r='18' fill='url(%23sun2)'/%3E%3Cline x1='100' y1='10' x2='100' y2='0' stroke='%23ffc107' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='130' y1='20' x2='137' y2='13' stroke='%23ffc107' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='145' y1='38' x2='158' y2='38' stroke='%23ffc107' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='70' y1='20' x2='63' y2='13' stroke='%23ffc107' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='55' y1='38' x2='42' y2='38' stroke='%23ffc107' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M 40 80 Q 60 65 80 80 Q 100 65 120 80 Q 140 65 160 80 L 160 130 L 40 130 Z' fill='%2388c542' opacity='0.85'/%3E%3Cpath d='M 35 95 Q 50 85 65 95 L 65 130 L 35 130 Z' fill='%2366a84b' opacity='0.8'/%3E%3Cpath d='M 100 90 Q 115 80 130 90 L 130 130 L 100 130 Z' fill='%2366a84b' opacity='0.8'/%3E%3C/svg%3E" alt="Zaid" class="season-img"/>
+                                    </div>
+                                    <div class="season-info">
+                                        <h3 class="season-name" data-en="Zaid" data-te="జైద్">Zaid</h3>
+                                        <p class="season-dates" data-en="May - June" data-te="మే - జూన్">May - June</p>
+                                        <p class="season-description" data-en="Short summer season" data-te="చిన్న వేసవి సీజన్">Short summer season</p>
+                                    </div>
+                                    <div class="season-checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="button-group-season">
+                            <button type="button" id="backBtnSeason" class="back-btn-season">
+                                <i class="fas fa-arrow-left"></i>
+                                <span data-en="Back" data-te="వెనుకకు">Back</span>
+                            </button>
+                            <button type="submit" class="submit-btn-season">
+                                <span data-en="Get Recommendations" data-te="సిఫారసులను పొందండి">Get Recommendations</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="season-script.js"></script>
+</body>
+</html>
