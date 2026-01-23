@@ -109,15 +109,49 @@ let currentLanguage = 'en';
 
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Recommendations Page Loaded');
-    
+
+    // Initialize mobile menu functionality
+    initializeMobileMenu();
+
     // Load data from localStorage
     loadRecommendationData();
-    
+
     // Initialize page
     initializePage();
     setupEventListeners();
     displayRecommendations();
 });
+
+// Initialize mobile menu functionality
+function initializeMobileMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target) || hamburger.contains(event.target);
+
+            if (!isClickInsideNav && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+    }
+}
 
 function loadRecommendationData() {
     const stored = localStorage.getItem('recommendationData');
@@ -144,13 +178,13 @@ function setupEventListeners() {
     langButtons.forEach(btn => {
         btn.addEventListener('click', handleLanguageChange);
     });
-    
+
     // Back button
     const backBtn = document.getElementById('backBtnRecommendations');
     if (backBtn) {
         backBtn.addEventListener('click', handleBackClick);
     }
-    
+
     // Start Over button
     const startOverBtn = document.getElementById('startOverBtn');
     if (startOverBtn) {
@@ -165,17 +199,17 @@ function setupEventListeners() {
 function displayRecommendations() {
     // Display summary info
     displaySummaryInfo();
-    
+
     // Get crop recommendations
     const crops = getCropRecommendations();
-    
+
     // Render crop cards
     renderCropCards(crops);
 }
 
 function displaySummaryInfo() {
     document.getElementById('summaryDistrict').textContent = recommendationData.district || '-';
-    
+
     const soilTranslations = {
         en: {
             'black_soil': 'Black Soil',
@@ -190,7 +224,7 @@ function displaySummaryInfo() {
             'clay_soil': 'మట్టి మట్టి'
         }
     };
-    
+
     const seasonTranslations = {
         en: {
             'kharif': 'Kharif (Monsoon)',
@@ -205,10 +239,10 @@ function displaySummaryInfo() {
             'zaid': 'జైద్'
         }
     };
-    
+
     const soilName = soilTranslations[currentLanguage][recommendationData.soil] || recommendationData.soil;
     const seasonName = seasonTranslations[currentLanguage][recommendationData.season] || recommendationData.season;
-    
+
     document.getElementById('summarySoil').textContent = soilName;
     document.getElementById('summarySeason').textContent = seasonName;
 }
@@ -216,23 +250,23 @@ function displaySummaryInfo() {
 function getCropRecommendations() {
     const soil = recommendationData.soil;
     const season = recommendationData.season;
-    
+
     if (cropDatabase[soil] && cropDatabase[soil][season]) {
         return cropDatabase[soil][season];
     }
-    
+
     return [];
 }
 
 function renderCropCards(crops) {
     const cropsGrid = document.getElementById('cropsGrid');
     cropsGrid.innerHTML = '';
-    
+
     if (crops.length === 0) {
         cropsGrid.innerHTML = '<p class="no-crops" data-en="No recommendations available" data-te="సిఫారసులు లేవు">No recommendations available</p>';
         return;
     }
-    
+
     crops.forEach((crop, index) => {
         const card = document.createElement('div');
         card.className = 'crop-card';
@@ -265,7 +299,7 @@ function renderCropCards(crops) {
         `;
         cropsGrid.appendChild(card);
     });
-    
+
     // Apply language to newly created elements
     applyLanguage(currentLanguage);
 }
@@ -277,19 +311,19 @@ function renderCropCards(crops) {
 function handleLanguageChange(e) {
     const lang = e.target.dataset.lang;
     console.log('Changing language to:', lang);
-    
+
     // Update active button
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('active');
     });
     e.target.classList.add('active');
-    
+
     // Save language preference
     currentLanguage = lang;
     const formProgress = JSON.parse(localStorage.getItem('farmerFormProgress') || '{}');
     formProgress.language = lang;
     localStorage.setItem('farmerFormProgress', JSON.stringify(formProgress));
-    
+
     // Re-render with new language
     displayRecommendations();
 }
@@ -317,7 +351,7 @@ function showCropDetails(cropName, telugu) {
 
 function applyLanguage(lang) {
     console.log('Applying language:', lang);
-    
+
     // Update all elements with data-en and data-te attributes
     const elements = document.querySelectorAll('[data-en][data-te]');
     elements.forEach(element => {
@@ -326,7 +360,7 @@ function applyLanguage(lang) {
             element.textContent = text;
         }
     });
-    
+
     // Update button text with icons
     updateButtonText(lang);
 }
@@ -334,13 +368,13 @@ function applyLanguage(lang) {
 function updateButtonText(lang) {
     const backBtn = document.getElementById('backBtnRecommendations');
     const startOverBtn = document.getElementById('startOverBtn');
-    
+
     if (backBtn) {
         const icon = '<i class="fas fa-arrow-left"></i>';
         const text = lang === 'en' ? 'Back' : 'వెనుకకు';
         backBtn.innerHTML = `${icon}<span>${text}</span>`;
     }
-    
+
     if (startOverBtn) {
         const icon = '<i class="fas fa-redo"></i>';
         const text = lang === 'en' ? 'Start Over' : 'మరలా ప్రారంభించండి';

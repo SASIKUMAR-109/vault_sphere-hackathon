@@ -9,23 +9,60 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
+    <!-- Check if language is selected, otherwise redirect to language selection page -->
+    <script>
+        // Check if language preference is set
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (!savedLang) {
+            // Redirect to language selection page if no language is selected
+            window.location.href = 'language-select.html';
+        }
+    </script>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
                     <i class="fas fa-leaf"></i>
-                    <span>Crop Advisor</span>
-                </div>
-                <div class="language-toggle">
-                    <button class="lang-btn active" data-lang="en">English</button>
+                    <span class="nav-logo-text">Tech Mantra</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about-us.html" class="nav-link">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="soil-selection.html" class="nav-link">Soil Selection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="season-selection.html" class="nav-link">Season Selection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">Crop Recommendations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pest-detect.html" class="nav-link">Pest Detect</a>
+                    </li>
+                </ul>
+                <div class="nav-language-toggle">
+                    <button class="lang-btn" data-lang="en">English</button>
                     <button class="lang-btn" data-lang="te">
                         <span class="telugu-text">తెలుగు</span>
                     </button>
                 </div>
             </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <!-- Main Content -->
     <section class="recommendations-section">

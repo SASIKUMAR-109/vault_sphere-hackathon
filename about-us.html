@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Tech Mantra</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Check if language is selected, otherwise redirect to language selection page -->
+    <script>
+        // Check if language preference is set
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (!savedLang) {
+            // Redirect to language selection page if no language is selected
+            window.location.href = 'language-select.html';
+        }
+    </script>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <i class="fas fa-leaf"></i>
+                    <span class="nav-logo-text">Tech Mantra</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about-us.html" class="nav-link active">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="soil-selection.html" class="nav-link">Soil Selection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="season-selection.html" class="nav-link">Season Selection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="recommendations.html" class="nav-link">Crop Recommendations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pest-detect.html" class="nav-link">Pest Detect</a>
+                    </li>
+                </ul>
+                <div class="nav-language-toggle">
+                    <button class="lang-btn active" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="te">
+                        <span class="telugu-text">తెలుగు</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h1 class="about-title" data-en="About Tech Mantra" data-te="టెక్ మంత్ర గురించి">About Tech Mantra</h1>
+
+                <div class="mission-section">
+                    <h2 class="section-title" data-en="Our Mission" data-te="మా లక్ష్యం">Our Mission</h2>
+                    <p class="mission-text" data-en="At Tech Mantra, we believe that the right technology is the key to a bountiful harvest. Our mission is to transform traditional agriculture by putting the power of Artificial Intelligence (AI) directly into the hands of every farmer."
+                       data-te="వ్యవసాయంలో విజయం సాధించడానికి సాంకేతికతే అసలైన 'మంత్రం' అని మేము నమ్ముతాము. ప్రతి రైతు చేతికి కృత్రిమ మేధస్సు (AI) శక్తిని అందించి, వ్యవసాయాన్ని లాభసాటిగా మార్చడమే 'టెక్ మంత్ర' లక్ష్యం.">
+                        At Tech Mantra, we believe that the right technology is the key to a bountiful harvest. Our mission is to transform traditional agriculture by putting the power of Artificial Intelligence (AI) directly into the hands of every farmer.
+                    </p>
+                </div>
+
+                <div class="what-section">
+                    <h2 class="section-title" data-en="What is Tech Mantra?" data-te="టెక్ మంత్ర అంటే ఏమిటి?">What is Tech Mantra?</h2>
+                    <p class="what-text" data-en="Tech Mantra is an AI-powered personal farming assistant designed to solve the two biggest challenges in agriculture: What to plant and How to protect it."
+                       data-te="ఇది రైతుల కోసం ప్రత్యేకంగా రూపొందించిన స్మార్ట్ అసిస్టెంట్. పంటల ఎంపిక మరియు చీడపీడల నివారణలో రైతులకు ఎదురయ్యే ప్రధాన సమస్యలకు ఇది పరిష్కారం చూపిస్తుంది.">
+                        Tech Mantra is an AI-powered personal farming assistant designed to solve the two biggest challenges in agriculture: What to plant and How to protect it.
+                    </p>
+                </div>
+
+                <div class="features-section">
+                    <h2 class="section-title" data-en="Key Features:" data-te="మా సేవలు:">Key Features:</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3 class="feature-title" data-en="Smart Crop Advisor" data-te="పంట సలహాలు">Smart Crop Advisor</h3>
+                            <p class="feature-desc" data-en="Unsure what to sow? Tech Mantra analyzes your soil type and the current season to recommend crops that maximize your profit and yield."
+                               data-te="మీ పొలం మట్టి రకం మరియు ప్రస్తుత కాలాన్ని బట్టి, మీకు అధిక లాభాన్ని ఇచ్చే పంటలను మా యాప్ సూచిస్తుంది.">
+                                Unsure what to sow? Tech Mantra analyzes your soil type and the current season to recommend crops that maximize your profit and yield.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <h3 class="feature-title" data-en="AI Pest Doctor" data-te="తెగుళ్ల గుర్తింపు">AI Pest Doctor</h3>
+                            <p class="feature-desc" data-en="Don't let pests destroy your hard work. Upload a photo of your damaged crop, and our AI instantly identifies the disease or insect."
+                               data-te="పంటకు ఏదైనా నష్టం వాటిల్లిందా? ఆకు ఫోటో తీసి అప్‌లోడ్ చేయండి. మా టెక్నాలజీ వెంటనే ఆ సమస్యను గుర్తిస్తుంది.">
+                                Don't let pests destroy your hard work. Upload a photo of your damaged crop, and our AI instantly identifies the disease or insect.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <h3 class="feature-title" data-en="Instant Remedies" data-te="నివారణ మంత్రం">Instant Remedies</h3>
+                            <p class="feature-desc" data-en="We provide the 'Mantra' for recovery. Get immediate suggestions for chemical pesticides or organic solutions to save your crop."
+                               data-te="సమస్యను గుర్తించడమే కాదు, దానికి తగిన పరిష్కారాన్ని (మందులు లేదా సేంద్రీయ పద్ధతులు) వెంటనే అందిస్తుంది.">
+                                We provide the "Mantra" for recovery. Get immediate suggestions for chemical pesticides or organic solutions to save your crop.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="why-section">
+                    <h2 class="section-title" data-en="Why Tech Mantra?" data-te="టెక్ మంత్ర ఎందుకు?">Why Tech Mantra?</h2>
+                    <p class="why-text" data-en="Farming is hard, but technology can make it easier. We combine ancient farming wisdom with modern AI to give you the perfect mantra for success."
+                       data-te="సాగు కష్టంగా ఉండొచ్చు, కానీ సరైన టెక్నాలజీ ఉంటే అది సులభమవుతుంది. మీ పంటకు రక్షణగా, మీ చేతిలో ఎప్పుడూ ఉండే డిజిటల్ మిత్రుడు ఈ 'టెక్ మంత్ర'.">
+                        Farming is hard, but technology can make it easier. We combine ancient farming wisdom with modern AI to give you the perfect mantra for success.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle functionality
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target) || hamburger.contains(event.target);
+
+            if (!isClickInsideNav && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // Language toggle functionality
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const lang = this.dataset.lang;
+
+                // Update active button
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                // Save language preference
+                localStorage.setItem('preferredLanguage', lang);
+            });
+        });
+
+        // Initialize with saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved language preference or default to English
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === savedLang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

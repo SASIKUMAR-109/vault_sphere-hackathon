@@ -165,7 +165,7 @@ const districtSelect = document.getElementById('district');
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM Content Loaded');
-    
+
     // Open modal
     if (ctaButton) {
         ctaButton.addEventListener('click', () => {
@@ -196,27 +196,27 @@ document.addEventListener('DOMContentLoaded', function() {
         startForm.addEventListener('submit', (e) => {
             e.preventDefault();
             console.log('Step 1 form submitted');
-            
+
             formData.name = document.getElementById('name').value;
             formData.state = document.getElementById('state').value;
-            
+
             console.log('Form data:', formData);
-            
+
             // Get districts for selected state
             const stateKey = formData.state;
             const districts = districtData[stateKey] || [];
-            
+
             console.log('Districts for state:', districts);
-            
+
             // Get current language
             const currentLang = document.querySelector('.lang-btn.active').dataset.lang;
-            
+
             // Populate district dropdown
             districtSelect.innerHTML = '<option value="">Choose a district...</option>';
             districts.forEach(district => {
                 const option = document.createElement('option');
                 option.value = district.toLowerCase().replace(/\s+/g, '_');
-                
+
                 // Display district in the selected language
                 if (currentLang === 'te' && districtNamesTE[stateKey] && districtNamesTE[stateKey][district]) {
                     option.textContent = districtNamesTE[stateKey][district];
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 option.dataset.enName = district;
                 districtSelect.appendChild(option);
             });
-            
+
             // Show step 2, hide step 1
             step1.style.display = 'none';
             step2.style.display = 'block';
@@ -237,31 +237,35 @@ document.addEventListener('DOMContentLoaded', function() {
     if (districtForm) {
         districtForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             // Get the English name of the district
             const selectedOption = districtSelect.options[districtSelect.selectedIndex];
             const enName = selectedOption.dataset.enName || selectedOption.text;
             formData.district = enName;
-            
+
+            // Get current language
+            const currentLang = document.querySelector('.lang-btn.active').dataset.lang;
+
             // Log complete form data
             console.log('Complete form data:', formData);
-            
+
             // Show success message
             alert(`Welcome ${formData.name}! Your district: ${selectedOption.text}. Proceeding to soil selection...`);
-            
+
             // Save data to localStorage
             let farmProgress = JSON.parse(localStorage.getItem('farmerFormProgress') || '{}');
             farmProgress.name = formData.name;
             farmProgress.district = formData.district;
+            farmProgress.language = currentLang; // Save the current language
             localStorage.setItem('farmerFormProgress', JSON.stringify(farmProgress));
-            
+
             console.log('Data saved to localStorage:', farmProgress);
-            
+
             // Redirect to soil selection page
             setTimeout(() => {
                 window.location.href = 'soil-selection.html';
             }, 1000);
-            
+
             // Reset form and close modal
             resetForm();
             modal.style.display = 'none';
@@ -298,8 +302,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const translations = {
         en: {
             'logo': 'Crop Advisor',
-            'title': 'Smart Farming Starts Here',
-            'description': 'Get personalized crop recommendations based on your soil, season, and weather conditions',
+            'title': 'Transform Your Farm with AI',
+            'description': 'Get science-backed crop recommendations tailored to your soil, season, and location. Maximize yields with Tech Mantra\'s intelligent farming advisor.',
             'cta': 'Get Started',
             'modalTitle': 'Get Started with Crop Advisor',
             'nameLabel': 'Your Name',
@@ -311,12 +315,22 @@ document.addEventListener('DOMContentLoaded', function() {
             'districtLabel': 'Choose District',
             'districtDefault': 'Choose a district...',
             'backBtn': '← Back',
-            'recommendBtn': 'Get Recommendations'
+            'recommendBtn': 'Get Recommendations',
+            'statLabel1': 'Happy Farmers',
+            'statLabel2': 'Crop Varieties',
+            'statLabel3': 'Indian States',
+            'statLabel4': 'Powered',
+            'benefit1Title': 'Maximize Yield',
+            'benefit1Desc': 'Optimize your crop selection for highest productivity',
+            'benefit2Title': 'Increase Profit',
+            'benefit2Desc': 'Choose crops with best market returns for your region',
+            'benefit3Title': 'Risk Management',
+            'benefit3Desc': 'Reduce farming risks with data-driven decisions'
         },
         te: {
             'logo': 'పంట సలహదారుడు',
-            'title': 'స్మార్ట్ ఫార్మింగ్ ఇక్కడ ప్రారంభమవుతుంది',
-            'description': 'మీ మట్టి, సీజన్ మరియు వాతావరణ పరిస్థితుల ఆధారంగా ব్యక్తిగతకృత పంట సిఫారసులను పొందండి',
+            'title': 'మీ పంటను ఎంచుకోవడంలో తేలికగా నడిపించండి',
+            'description': 'మీ మట్టి, సీజన్ మరియు స్థానానికి అనుగుణంగా శాస్త్రీయ పంట సిఫారసులను పొందండి. టెక్ మంత్ర యొక్క తెలివైన వ్యవసాయ సలహాదారుతో దిగుబడిని పెంచుకోండి.',
             'cta': 'ప్రారంభించండి',
             'modalTitle': 'పంట సలహదారుడుతో ప్రారంభించండి',
             'nameLabel': 'మీ పేరు',
@@ -328,94 +342,139 @@ document.addEventListener('DOMContentLoaded', function() {
             'districtLabel': 'జిల్లాను ఎంచుకోండి',
             'districtDefault': 'జిల్లాను ఎంచుకోండి...',
             'backBtn': '← వెనుకకు',
-            'recommendBtn': 'సిఫారసులను పొందండి'
+            'recommendBtn': 'సిఫారసులను పొందండి',
+            'statLabel1': 'సంతోషంగా ఉన్న రైతులు',
+            'statLabel2': 'పంట రకాలు',
+            'statLabel3': 'భారత రాష్ట్రాలు',
+            'statLabel4': 'శక్తితో కూడిన',
+            'benefit1Title': 'దిగుబడిని పెంచండి',
+            'benefit1Desc': 'అత్యధిక ఉత్పాదకత కోసం మీ పంట ఎంపికను ఆప్టిమైజ్ చేయండి',
+            'benefit2Title': 'లాభాన్ని పెంచండి',
+            'benefit2Desc': 'మీ ప్రాంతం కోసం ఉత్తమ మార్కెట్ రాబడితో పంటలను ఎంచుకోండి',
+            'benefit3Title': 'ప్రమాద నిర్వహణ',
+            'benefit3Desc': 'డేటా-ఆధారిత నిర్ణయాలతో వ్యవసాయ ప్రమాదాలను తగ్గించండి'
         }
     };
+
+    // Initialize with saved language preference
+    const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+    updateLanguage(savedLang);
 
     langButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             // Update active state
             langButtons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            
+
             // Get selected language
             const lang = btn.dataset.lang;
-            
+
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+
             // Update page content
             console.log(`Language changed to: ${lang}`);
-            
-            const t = translations[lang];
-            
-            // Update hero section
-            document.querySelector('.hero-title').textContent = t.title;
-            document.querySelector('.hero-subtitle').textContent = t.description;
-            document.querySelector('.cta-button').innerHTML = `${t.cta} <i class="fas fa-arrow-right"></i>`;
-            
-            // Update step 1 modal
-            const step1 = document.getElementById('step1');
-            const step1Title = step1.querySelector('h2');
-            if (step1Title) step1Title.textContent = t.modalTitle;
-            
-            const nameLabel = document.querySelector('label[for="name"]');
-            if (nameLabel) nameLabel.textContent = t.nameLabel;
-            
-            const nameInput = document.getElementById('name');
-            if (nameInput) nameInput.placeholder = t.namePlaceholder;
-            
-            const stateLabel = document.querySelector('label[for="state"]');
-            if (stateLabel) stateLabel.textContent = t.stateLabel;
-            
-            const stateSelect = document.getElementById('state');
-            if (stateSelect && stateSelect.options[0]) {
-                stateSelect.options[0].textContent = t.stateDefault;
-            }
-            
-            const nextBtn = step1.querySelector('button[type="submit"]');
-            if (nextBtn) nextBtn.textContent = t.nextBtn;
-            
-            // Update step 2 modal
-            const step2 = document.getElementById('step2');
-            const step2Title = step2.querySelector('h2');
-            if (step2Title) step2Title.textContent = t.districtTitle;
-            
-            const districtLabel = document.querySelector('label[for="district"]');
-            if (districtLabel) districtLabel.textContent = t.districtLabel;
-            
-            const districtSelectElem = document.getElementById('district');
-            if (districtSelectElem && districtSelectElem.options[0]) {
-                districtSelectElem.options[0].textContent = t.districtDefault;
-            }
-            
-            const backBtnElem = document.getElementById('backBtn');
-            if (backBtnElem) backBtnElem.textContent = t.backBtn;
-            
-            const recommendBtn = step2.querySelector('button[type="submit"]');
-            if (recommendBtn) recommendBtn.textContent = t.recommendBtn;
-            
-            // Update state options
-            if (stateSelect) {
-                for (let i = 1; i < stateSelect.options.length; i++) {
-                    const optionValue = stateSelect.options[i].value;
-                    stateSelect.options[i].textContent = stateNames[lang][optionValue];
-                }
-            }
-            
-            // Update district options if they exist
-            if (districtSelectElem && districtSelectElem.options.length > 1) {
-                const formData = {
-                    state: stateSelect.value
-                };
-                for (let i = 1; i < districtSelectElem.options.length; i++) {
-                    const districtText = districtSelectElem.options[i].text;
-                    const stateKey = formData.state;
-                    const teNameMap = districtNamesTE[stateKey];
-                    if (lang === 'te' && teNameMap && teNameMap[districtText]) {
-                        districtSelectElem.options[i].textContent = teNameMap[districtText];
-                    }
-                }
-            }
+
+            updateLanguage(lang);
         });
     });
+
+    function updateLanguage(lang) {
+        const t = translations[lang];
+
+        // Update hero section
+        document.querySelector('.hero-title').textContent = t.title;
+        document.querySelector('.hero-subtitle').textContent = t.description;
+        document.querySelector('.cta-button').innerHTML = `${t.cta} <i class="fas fa-arrow-right"></i>`;
+
+        // Update stats section
+        const statLabels = document.querySelectorAll('.stat-label');
+        if (statLabels.length >= 4) {
+            statLabels[0].textContent = t.statLabel1;
+            statLabels[1].textContent = t.statLabel2;
+            statLabels[2].textContent = t.statLabel3;
+            statLabels[3].textContent = t.statLabel4;
+        }
+
+        // Update benefits section
+        const benefitTitles = document.querySelectorAll('.benefit-card h3');
+        if (benefitTitles.length >= 3) {
+            benefitTitles[0].textContent = t.benefit1Title;
+            benefitTitles[1].textContent = t.benefit2Title;
+            benefitTitles[2].textContent = t.benefit3Title;
+        }
+
+        const benefitDescriptions = document.querySelectorAll('.benefit-card p');
+        if (benefitDescriptions.length >= 3) {
+            benefitDescriptions[0].textContent = t.benefit1Desc;
+            benefitDescriptions[1].textContent = t.benefit2Desc;
+            benefitDescriptions[2].textContent = t.benefit3Desc;
+        }
+
+        // Update step 1 modal
+        const step1 = document.getElementById('step1');
+        const step1Title = step1.querySelector('h2');
+        if (step1Title) step1Title.textContent = t.modalTitle;
+
+        const nameLabel = document.querySelector('label[for="name"]');
+        if (nameLabel) nameLabel.textContent = t.nameLabel;
+
+        const nameInput = document.getElementById('name');
+        if (nameInput) nameInput.placeholder = t.namePlaceholder;
+
+        const stateLabel = document.querySelector('label[for="state"]');
+        if (stateLabel) stateLabel.textContent = t.stateLabel;
+
+        const stateSelect = document.getElementById('state');
+        if (stateSelect && stateSelect.options[0]) {
+            stateSelect.options[0].textContent = t.stateDefault;
+        }
+
+        const nextBtn = step1.querySelector('button[type="submit"]');
+        if (nextBtn) nextBtn.textContent = t.nextBtn;
+
+        // Update step 2 modal
+        const step2 = document.getElementById('step2');
+        const step2Title = step2.querySelector('h2');
+        if (step2Title) step2Title.textContent = t.districtTitle;
+
+        const districtLabel = document.querySelector('label[for="district"]');
+        if (districtLabel) districtLabel.textContent = t.districtLabel;
+
+        const districtSelectElem = document.getElementById('district');
+        if (districtSelectElem && districtSelectElem.options[0]) {
+            districtSelectElem.options[0].textContent = t.districtDefault;
+        }
+
+        const backBtnElem = document.getElementById('backBtn');
+        if (backBtnElem) backBtnElem.textContent = t.backBtn;
+
+        const recommendBtn = step2.querySelector('button[type="submit"]');
+        if (recommendBtn) recommendBtn.textContent = t.recommendBtn;
+
+        // Update state options
+        if (stateSelect) {
+            for (let i = 1; i < stateSelect.options.length; i++) {
+                const optionValue = stateSelect.options[i].value;
+                stateSelect.options[i].textContent = stateNames[lang][optionValue];
+            }
+        }
+
+        // Update district options if they exist
+        if (districtSelectElem && districtSelectElem.options.length > 1) {
+            const formData = {
+                state: stateSelect.value
+            };
+            for (let i = 1; i < districtSelectElem.options.length; i++) {
+                const districtText = districtSelectElem.options[i].text;
+                const stateKey = formData.state;
+                const teNameMap = districtNamesTE[stateKey];
+                if (lang === 'te' && teNameMap && teNameMap[districtText]) {
+                    districtSelectElem.options[i].textContent = teNameMap[districtText];
+                }
+            }
+        }
+    }
 });
 
 // Smooth scroll for anchor links

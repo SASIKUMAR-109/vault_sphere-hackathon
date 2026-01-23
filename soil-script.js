@@ -4,7 +4,7 @@
 
 /**
  * STATE MANAGEMENT USING LOCALSTORAGE
- * 
+ *
  * Structure:
  * - formProgress: {
  *     district: 'Hyderabad',
@@ -59,7 +59,7 @@ const soilTranslations = {
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Soil Selection Page Loaded');
     console.log('Current form progress:', formProgress);
-    
+
     // Initialize page
     initializePage();
     setupEventListeners();
@@ -72,8 +72,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function initializePage() {
     // Load and apply saved language
-    applyLanguage(formProgress.language);
-    
+    applyLanguage(formProgress.language || 'en');
+
     // Restore previously selected soil type if exists
     if (formProgress.soil) {
         const soilRadio = document.querySelector(`input[value="${formProgress.soil}"]`);
@@ -90,19 +90,19 @@ function setupEventListeners() {
     langButtons.forEach(btn => {
         btn.addEventListener('click', handleLanguageChange);
     });
-    
+
     // Back button
     const backBtn = document.getElementById('backBtnSoil');
     if (backBtn) {
         backBtn.addEventListener('click', handleBackClick);
     }
-    
+
     // Soil form submission
     const soilForm = document.getElementById('soilForm');
     if (soilForm) {
         soilForm.addEventListener('submit', handleSoilSubmit);
     }
-    
+
     // Soil radio change for visual feedback
     const soilRadios = document.querySelectorAll('.soil-radio');
     soilRadios.forEach(radio => {
@@ -132,17 +132,17 @@ function displaySelectedDistrict() {
 function handleLanguageChange(e) {
     const lang = e.target.dataset.lang;
     console.log('Changing language to:', lang);
-    
+
     // Update active button
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('active');
     });
     e.target.classList.add('active');
-    
+
     // Save language preference
     formProgress.language = lang;
     saveFormProgress(formProgress);
-    
+
     // Apply translations
     applyLanguage(lang);
 }
@@ -158,22 +158,22 @@ function handleBackClick() {
 function handleSoilSubmit(e) {
     e.preventDefault();
     console.log('Soil form submitted');
-    
+
     // Get selected soil type
     const selectedSoil = document.querySelector('input[name="soil"]:checked');
-    
+
     if (!selectedSoil) {
         alert('Please select a soil type');
         return;
     }
-    
+
     // Save soil selection
     formProgress.soil = selectedSoil.value;
     saveFormProgress(formProgress);
-    
+
     console.log('Soil saved:', formProgress.soil);
     console.log('Complete progress:', formProgress);
-    
+
     // Navigate to season selection page
     window.location.href = 'season-selection.html';
 }
@@ -184,14 +184,14 @@ function handleSoilSubmit(e) {
 
 function applyLanguage(lang) {
     console.log('Applying language:', lang);
-    
+
     // Update all elements with data-en and data-te attributes
     const elements = document.querySelectorAll('[data-en][data-te]');
     elements.forEach(element => {
         const text = lang === 'en' ? element.dataset.en : element.dataset.te;
-        
+
         // For labels and text nodes
-        if (element.classList.contains('step-label') || 
+        if (element.classList.contains('step-label') ||
             element.classList.contains('selected-label') ||
             element.classList.contains('soil-title') ||
             element.classList.contains('soil-subtitle') ||
@@ -204,7 +204,7 @@ function applyLanguage(lang) {
             element.textContent = text;
         }
     });
-    
+
     // Update button text with icons
     updateButtonText(lang);
 }
@@ -212,13 +212,13 @@ function applyLanguage(lang) {
 function updateButtonText(lang) {
     const backBtn = document.getElementById('backBtnSoil');
     const nextBtn = document.querySelector('.next-btn-soil');
-    
+
     if (backBtn) {
         const icon = '<i class="fas fa-arrow-left"></i>';
         const text = lang === 'en' ? 'Back' : 'వెనుకకు';
         backBtn.innerHTML = `${icon}<span>${text}</span>`;
     }
-    
+
     if (nextBtn) {
         const text = lang === 'en' ? 'Next' : 'తరువాత';
         const icon = '<i class="fas fa-arrow-right"></i>';

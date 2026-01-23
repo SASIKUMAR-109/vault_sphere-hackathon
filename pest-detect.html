@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pest Detection - Tech Mantra</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pest-detection-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 80px 0;
+        }
+
+        .pest-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 40px 20px;
+            text-align: center;
+            margin: 30px 0;
+            transition: var(--transition);
+            cursor: pointer;
+            background: #fafafa;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary-green);
+            background: rgba(61, 143, 104, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .upload-hint {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .preview-container {
+            display: none;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .analyze-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .analyze-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .analyze-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fff9;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(61, 143, 104, 0.2);
+        }
+
+        .result-title {
+            color: var(--primary-green);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .crop-details {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: var(--text-light);
+        }
+
+        .remedy-section {
+            background: rgba(61, 143, 104, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+        }
+
+        .remedy-title {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .remedy-steps {
+            list-style-position: inside;
+            padding-left: 0;
+        }
+
+        .remedy-steps li {
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        /* Symptoms Guide */
+        .symptoms-guide {
+            margin: 40px 0;
+            padding: 25px;
+            background: #f9fdfa;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(61, 143, 104, 0.15);
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .symptom-card {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .symptom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(61, 143, 104, 0.1);
+            border-color: rgba(61, 143, 104, 0.3);
+        }
+
+        .symptom-icon {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 12px;
+        }
+
+        .symptom-card h4 {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .symptom-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .next-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        .next-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .next-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .pest-detection-section {
+                padding: 60px 15px;
+            }
+
+            .pest-container {
+                padding: 20px;
+            }
+
+            .upload-area {
+                padding: 30px 15px;
+            }
+
+            .upload-icon {
+                font-size: 50px;
+            }
+
+            .upload-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Check if language is selected, otherwise redirect to language selection page -->
+    <script>
+        // Check if language preference is set
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (!savedLang) {
+            // Redirect to language selection page if no language is selected
+            window.location.href = 'language-select.html';
+        }
+    </script>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-logo-link">
+                    <i class="fas fa-leaf"></i>
+                    <span class="nav-logo-text">Tech Mantra</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about-us.html" class="nav-link">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="soil-selection.html" class="nav-link">Soil Selection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="season-selection.html" class="nav-link">Season Selection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="recommendations.html" class="nav-link">Crop Recommendations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pest-detect.html" class="nav-link active">Pest Detect</a>
+                    </li>
+                </ul>
+                <div class="nav-language-toggle">
+                    <button class="lang-btn" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="te">
+                        <span class="telugu-text">తెలుగు</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pest Detection Section -->
+    <section class="pest-detection-section">
+        <div class="container">
+            <div class="pest-container">
+                <h1 class="about-title" data-en="AI Pest Detection" data-te="AI తెగులు గుర్తింపు">AI Pest Detection</h1>
+                <p class="what-text" data-en="Upload an image of your crop to identify potential pests or diseases and get recommended remedies." 
+                   data-te="మీ పంట ఫోటోను అప్‌లోడ్ చేయండి, సమస్యను గుర్తించి దానికి సరైన పరిష్కారాన్ని పొందండి.">
+                    Upload an image of your crop to identify potential pests or diseases and get recommended remedies.
+                </p>
+
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p class="upload-text" data-en="Click to upload or drag and drop" data-te="అప్‌లోడ్ చేయడానికి క్లిక్ చేయండి లేదా డ్రాగ్ అండ్ డ్రాప్ చేయండి">Click to upload or drag and drop</p>
+                    <p class="upload-hint" data-en="Supports JPG, PNG, or JPEG (Max 5MB)" data-te="JPG, PNG లేదా JPEG (గరిష్ఠం 5MB)">Supports JPG, PNG, or JPEG (Max 5MB)</p>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    <button class="upload-btn" id="browseBtn" data-en="Browse Files" data-te="ఫైళ్లను వెతకండి">Browse Files</button>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="preview-container" id="previewContainer">
+                    <img id="previewImage" class="preview-image" src="" alt="Preview">
+                    <button class="analyze-btn" id="analyzeBtn" data-en="Analyze Image" data-te="చిత్రాన్ని విశ్లేషించండి">Analyze Image</button>
+                </div>
+
+                <!-- Next Button -->
+                <div class="next-button-container" id="nextButtonContainer" style="display: none; text-align: center; margin: 20px 0;">
+                    <button class="next-btn" id="nextBtn" data-en="Next" data-te="తదుపరి">Next</button>
+                </div>
+
+                <!-- Common Symptoms Guide -->
+                <div class="symptoms-guide">
+                    <h3 class="section-title" data-en="Common Pest & Disease Symptoms" data-te="సాధారణ తెగుళ్లు & వ్యాధుల లక్షణాలు">Common Pest & Disease Symptoms</h3>
+                    <div class="symptoms-grid">
+                        <div class="symptom-card">
+                            <div class="symptom-icon"><i class="fas fa-leaf"></i></div>
+                            <h4 data-en="Leaf Spots" data-te="ఆకు మచ్చలు">Leaf Spots</h4>
+                            <p data-en="Brown or black spots on leaves" data-te="ఆకులపై గోధుమ లేదా నలుపు మచ్చలు">Brown or black spots on leaves</p>
+                        </div>
+                        <div class="symptom-card">
+                            <div class="symptom-icon"><i class="fas fa-leaf"></i></div>
+                            <h4 data-en="Wilting" data-te="ఆకులు ముడుచుకోవడం">Wilting</h4>
+                            <p data-en="Plants lose rigidity and droop" data-te="మొక్కలు దృఢత్వాన్ని కోల్పోతాయి">Plants lose rigidity and droop</p>
+                        </div>
+                        <div class="symptom-card">
+                            <div class="symptom-icon"><i class="fas fa-leaf"></i></div>
+                            <h4 data-en="Holes in Leaves" data-te="ఆకులలో రంధ్రాలు">Holes in Leaves</h4>
+                            <p data-en="Visible holes caused by insects" data-te="కీటకాల కారణంగా కనిపించే రంధ్రాలు">Visible holes caused by insects</p>
+                        </div>
+                        <div class="symptom-card">
+                            <div class="symptom-icon"><i class="fas fa-leaf"></i></div>
+                            <h4 data-en="Yellowing" data-te="పసుపు పడటం">Yellowing</h4>
+                            <p data-en="Leaves turn yellow due to stress" data-te="ఒత్తిడి కారణంగా ఆకులు పసుపు రంగులోకి మారుతాయి">Leaves turn yellow due to stress</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="result-container" id="resultContainer">
+                    <h2 class="result-title" data-en="Analysis Results" data-te="విశ్లేషణ ఫలితాలు">Analysis Results</h2>
+
+                    <div class="crop-details">
+                        <div class="detail-item">
+                            <div class="detail-label" data-en="Detected Issue" data-te="గుర్తించిన సమస్య">Detected Issue:</div>
+                            <div class="detail-value" id="detectedIssue">-</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label" data-en="Confidence Level" data-te="నమ్మకం స్థాయి">Confidence Level:</div>
+                            <div class="detail-value" id="confidenceLevel">-</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label" data-en="Affected Area" data-te="ప్రభావిత ప్రాంతం">Affected Area:</div>
+                            <div class="detail-value" id="affectedArea">-</div>
+                        </div>
+
+                        <div class="remedy-section">
+                            <h3 class="remedy-title" data-en="Recommended Remedies" data-te="సిఫారసు చేసిన పరిష్కారాలు">Recommended Remedies:</h3>
+                            <ul class="remedy-steps" id="remedySteps">
+                                <li data-en="Please upload an image to see remedies" data-te="పరిష్కారాలను చూడటానికి చిత్రాన్ని అప్‌లోడ్ చేయండి">Please upload an image to see remedies</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle functionality
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navMenu.contains(event.target) || hamburger.contains(event.target);
+
+            if (!isClickInsideNav && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // Language toggle functionality
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const lang = this.dataset.lang;
+
+                // Update active button
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                // Save language preference
+                localStorage.setItem('preferredLanguage', lang);
+            });
+        });
+
+        // Initialize with saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved language preference or default to English
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === savedLang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const imageUpload = document.getElementById('imageUpload');
+            const browseBtn = document.getElementById('browseBtn');
+            const previewContainer = document.getElementById('previewContainer');
+            const previewImage = document.getElementById('previewImage');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const resultContainer = document.getElementById('resultContainer');
+            const detectedIssue = document.getElementById('detectedIssue');
+            const confidenceLevel = document.getElementById('confidenceLevel');
+            const affectedArea = document.getElementById('affectedArea');
+            const remedySteps = document.getElementById('remedySteps');
+
+            // Browse button click event
+            browseBtn.addEventListener('click', function() {
+                imageUpload.click();
+            });
+
+            // File input change event
+            imageUpload.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const file = e.target.files[0];
+
+                    // Validate file type
+                    if (!file.type.match('image.*')) {
+                        alert('Please select an image file (JPG, PNG, JPEG)');
+                        return;
+                    }
+
+                    // Validate file size (max 5MB)
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('File size exceeds 5MB limit');
+                        return;
+                    }
+
+                    const reader = new FileReader();
+
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        previewContainer.style.display = 'block';
+                        resultContainer.style.display = 'none';
+
+                        // Show the next button after image is uploaded
+                        document.getElementById('nextButtonContainer').style.display = 'block';
+                    }
+
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Upload area click event
+            uploadArea.addEventListener('click', function() {
+                imageUpload.click();
+            });
+
+            // Drag and drop functionality
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    const file = e.dataTransfer.files[0];
+
+                    // Validate file type
+                    if (!file.type.match('image.*')) {
+                        alert('Please select an image file (JPG, PNG, JPEG)');
+                        return;
+                    }
+
+                    // Validate file size (max 5MB)
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('File size exceeds 5MB limit');
+                        return;
+                    }
+
+                    imageUpload.files = e.dataTransfer.files;
+
+                    const reader = new FileReader();
+
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        previewContainer.style.display = 'block';
+                        resultContainer.style.display = 'none';
+
+                        // Show the next button after image is uploaded
+                        document.getElementById('nextButtonContainer').style.display = 'block';
+                    }
+
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Analyze button click event
+            analyzeBtn.addEventListener('click', function() {
+                // Get the image data from the preview
+                const imageData = previewImage.src;
+
+                if (!imageData || imageData === window.location.origin + '/') {
+                    alert('Please upload an image first');
+                    return;
+                }
+
+                // Disable the analyze button and show loading state
+                analyzeBtn.disabled = true;
+                analyzeBtn.textContent = 'Analyzing...';
+
+                // Send the image to the backend API
+                sendImageToAPI(imageData);
+            });
+
+            // Function to send image to the backend API
+            async function sendImageToAPI(imageData) {
+                try {
+                    // Extract base64 data from the image src
+                    let base64Data;
+                    if (imageData.startsWith('data:image')) {
+                        base64Data = imageData;
+                    } else {
+                        // If it's a blob URL, we need to convert it back to base64
+                        const response = await fetch(imageData);
+                        const blob = await response.blob();
+                        base64Data = await blobToBase64(blob);
+                    }
+
+                    // Prepare the request payload
+                    const payload = {
+                        image: base64Data
+                    };
+
+                    // Send the request to the backend API
+                    const response = await fetch('http://localhost:5000/predict', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    // Process the API response
+                    processAPIResponse(result);
+
+                } catch (error) {
+                    console.error('Error sending image to API:', error);
+                    alert('Error analyzing image. Please try again.');
+
+                    // Re-enable the analyze button
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.textContent = 'Analyze Image';
+                }
+            }
+
+            // Function to convert blob to base64
+            function blobToBase64(blob) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            }
+
+            // Function to process the API response
+            function processAPIResponse(result) {
+                // Update the results display with the API response
+                detectedIssue.textContent = result.disease_name || 'Unknown Disease';
+                confidenceLevel.textContent = `${Math.round(result.confidence * 100)}% Confidence`;
+                affectedArea.textContent = 'Based on visual analysis';
+
+                // Update remedies with pesticide recommendations
+                if (result.pesticide) {
+                    const pesticideSteps = result.pesticide.split(';').map(item => `<li>${item.trim()}</li>`).join('');
+                    remedySteps.innerHTML = pesticideSteps;
+                } else {
+                    remedySteps.innerHTML = '<li>No specific treatment recommendations available</li>';
+                }
+
+                // Update language-specific text if needed
+                updateRemedyLanguage();
+
+                // Show the results container
+                resultContainer.style.display = 'block';
+
+                // Re-enable the analyze button
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = 'Analyze Image';
+
+                // Show the next button after analysis is complete
+                document.getElementById('nextButtonContainer').style.display = 'block';
+
+                // Store the results in localStorage for the results page
+                localStorage.setItem('diseaseResults', JSON.stringify(result));
+                localStorage.setItem('uploadedImage', previewImage.src);
+            }
+
+            // Function to update remedy language
+            function updateRemedyLanguage() {
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+
+                if (savedLang === 'te') {
+                    // In a real implementation, we would have Telugu translations
+                    // For now, we'll keep the English text as a placeholder
+                    remedySteps.innerHTML = `
+                        <li>కాపర్-ఆధారిత ఫంగిసైడ్ స్ప్రేను వర్తించండి</li>
+                        <li>సోకిన ఆకులను తీసివేసి నాశనం చేయండి</li>
+                        <li>మొక్కల చుట్టూ గాలి సరస్సర మెరుగుపరచండి</li>
+                        <li>పైనుంచి నీరు పోయడం నివారించండి</li>
+                        <li>వారానికి ఒకసారి వేప నూనె పరిష్కారాన్ని వర్తించండి</li>
+                    `;
+                }
+            }
+
+            // Next button functionality
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.addEventListener('click', function() {
+                // Navigate to disease results page after pest detection
+                const results = localStorage.getItem('diseaseResults');
+                if (results) {
+                    // Pass the results to the results page via URL parameter
+                    const encodedResults = encodeURIComponent(results);
+                    window.location.href = `disease-results.html?results=${encodedResults}`;
+                } else {
+                    // If no results stored, just go to the results page
+                    window.location.href = 'disease-results.html';
+                }
+            });
+
+            // Update language for symptom guide
+            function updateSymptomLanguage() {
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                const elements = document.querySelectorAll('[data-en][data-te]');
+
+                elements.forEach(element => {
+                    if (element.closest('.symptoms-guide')) {
+                        const text = savedLang === 'en' ? element.dataset.en : element.dataset.te;
+                        element.textContent = text;
+                    }
+                });
+            }
+
+            // Call updateSymptomLanguage when language changes
+            document.querySelectorAll('.lang-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    updateSymptomLanguage();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

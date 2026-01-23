@@ -4,7 +4,7 @@
 
 /**
  * STATE MANAGEMENT USING LOCALSTORAGE
- * 
+ *
  * Structure:
  * - formProgress: {
  *     district: 'Hyderabad',
@@ -77,10 +77,10 @@ const soilTranslations = {
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Season Selection Page Loaded');
     console.log('Current form progress:', formProgress);
-    
+
     // Check if user reached this page correctly
     validateNavigation();
-    
+
     // Initialize page
     initializePage();
     setupEventListeners();
@@ -107,7 +107,7 @@ function validateNavigation() {
 function initializePage() {
     // Load and apply saved language
     applyLanguage(formProgress.language);
-    
+
     // Restore previously selected season if exists
     if (formProgress.season) {
         const seasonRadio = document.querySelector(`input[value="${formProgress.season}"]`);
@@ -124,19 +124,19 @@ function setupEventListeners() {
     langButtons.forEach(btn => {
         btn.addEventListener('click', handleLanguageChange);
     });
-    
+
     // Back button
     const backBtn = document.getElementById('backBtnSeason');
     if (backBtn) {
         backBtn.addEventListener('click', handleBackClick);
     }
-    
+
     // Season form submission
     const seasonForm = document.getElementById('seasonForm');
     if (seasonForm) {
         seasonForm.addEventListener('submit', handleSeasonSubmit);
     }
-    
+
     // Season radio change for visual feedback
     const seasonRadios = document.querySelectorAll('.season-radio');
     seasonRadios.forEach(radio => {
@@ -156,7 +156,7 @@ function displaySelectedInfo() {
     if (districtElement && formProgress.district) {
         districtElement.textContent = formProgress.district;
     }
-    
+
     // Display selected soil type
     const soilElement = document.getElementById('selectedSoil');
     if (soilElement && formProgress.soil) {
@@ -172,20 +172,20 @@ function displaySelectedInfo() {
 function handleLanguageChange(e) {
     const lang = e.target.dataset.lang;
     console.log('Changing language to:', lang);
-    
+
     // Update active button
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('active');
     });
     e.target.classList.add('active');
-    
+
     // Save language preference
     formProgress.language = lang;
     saveFormProgress(formProgress);
-    
+
     // Apply translations
     applyLanguage(lang);
-    
+
     // Update displayed soil name
     displaySelectedInfo();
 }
@@ -198,22 +198,22 @@ function handleBackClick() {
 function handleSeasonSubmit(e) {
     e.preventDefault();
     console.log('Season form submitted');
-    
+
     // Get selected season
     const selectedSeason = document.querySelector('input[name="season"]:checked');
-    
+
     if (!selectedSeason) {
         alert('Please select a season');
         return;
     }
-    
+
     // Save season selection
     formProgress.season = selectedSeason.value;
     saveFormProgress(formProgress);
-    
+
     console.log('Season saved:', formProgress.season);
     console.log('Complete progress:', formProgress);
-    
+
     // Prepare data for recommendations
     prepareRecommendationsData();
 }
@@ -227,16 +227,16 @@ function prepareRecommendationsData() {
         language: formProgress.language,
         timestamp: new Date().toISOString()
     };
-    
+
     // Save recommendations data
     localStorage.setItem('recommendationData', JSON.stringify(recommendationData));
-    
+
     console.log('=== FORM COMPLETE ===');
     console.log('Name:', recommendationData.name);
     console.log('District:', recommendationData.district);
     console.log('Soil Type:', recommendationData.soil);
     console.log('Season:', recommendationData.season);
-    
+
     // Navigate to recommendations page
     navigateToRecommendations();
 }
@@ -252,13 +252,13 @@ function navigateToRecommendations() {
 
 function applyLanguage(lang) {
     console.log('Applying language:', lang);
-    
+
     // Update all elements with data-en and data-te attributes
     const elements = document.querySelectorAll('[data-en][data-te]');
     elements.forEach(element => {
         const text = lang === 'en' ? element.dataset.en : element.dataset.te;
-        
-        if (element.classList.contains('step-label') || 
+
+        if (element.classList.contains('step-label') ||
             element.classList.contains('info-label') ||
             element.classList.contains('season-title') ||
             element.classList.contains('season-subtitle') ||
@@ -270,7 +270,7 @@ function applyLanguage(lang) {
             element.textContent = text;
         }
     });
-    
+
     // Update button text with icons
     updateButtonText(lang);
 }
@@ -278,13 +278,13 @@ function applyLanguage(lang) {
 function updateButtonText(lang) {
     const backBtn = document.getElementById('backBtnSeason');
     const submitBtn = document.querySelector('.submit-btn-season');
-    
+
     if (backBtn) {
         const icon = '<i class="fas fa-arrow-left"></i>';
         const text = lang === 'en' ? 'Back' : 'వెనుకకు';
         backBtn.innerHTML = `${icon}<span>${text}</span>`;
     }
-    
+
     if (submitBtn) {
         const text = lang === 'en' ? 'Get Recommendations' : 'సిఫారసులను పొందండి';
         const icon = '<i class="fas fa-arrow-right"></i>';
